@@ -41,23 +41,23 @@ Run in your terminal (`Command Prompt`, `Git Bash`, macOS/Linux Terminal; on Win
 
 ```bash
 # Install globally across ALL detected agents (Claude Code, Codex, Antigravity, Cursor, etc.)
-npx skills add pranitgshende/nigaronin -g -a "*" -y
+npx skills add pranitgshende/exam-notes-skill -g -a "*" -y
 ```
 
 Or install only for specific apps:
 
 ```bash
-npx skills add pranitgshende/nigaronin -g -a claude-code -a codex -a antigravity -y
+npx skills add pranitgshende/exam-notes-skill -g -a claude-code -a codex -a antigravity -y
 ```
 
-> **Windows PowerShell note:** If PowerShell blocks `npx.ps1` due to script execution policy, run `npx.cmd skills add pranitgshende/nigaronin -g -a "*" -y` instead.
+> **Windows PowerShell note:** If PowerShell blocks `npx.ps1` due to script execution policy, run `npx.cmd skills add pranitgshende/exam-notes-skill -g -a "*" -y` instead.
 
 ### Option B: Manual Git Clone / Copy (Per App)
 
 Clone this repository, then copy (or symlink) the **`skills/nigaronin`** folder (not the whole repo root) into the target app's skills directory so `SKILL.md` sits directly inside `<skills-dir>/nigaronin/SKILL.md`:
 
 ```bash
-git clone https://github.com/pranitgshende/nigaronin.git
+git clone https://github.com/pranitgshende/exam-notes-skill.git
 ```
 
 | App | Global Skills Path (macOS / Linux) | Global Skills Path (Windows) |
@@ -70,11 +70,11 @@ git clone https://github.com/pranitgshende/nigaronin.git
 **Quick copy example (PowerShell):**
 ```powershell
 # Antigravity / Universal
-Copy-Item -Recurse .\nigaronin\skills\nigaronin "$env:USERPROFILE\.agents\skills\"
+Copy-Item -Recurse .\exam-notes-skill\skills\nigaronin "$env:USERPROFILE\.agents\skills\"
 # Claude Code
-Copy-Item -Recurse .\nigaronin\skills\nigaronin "$env:USERPROFILE\.claude\skills\"
+Copy-Item -Recurse .\exam-notes-skill\skills\nigaronin "$env:USERPROFILE\.claude\skills\"
 # Codex
-Copy-Item -Recurse .\nigaronin\skills\nigaronin "$env:USERPROFILE\.codex\skills\"
+Copy-Item -Recurse .\exam-notes-skill\skills\nigaronin "$env:USERPROFILE\.codex\skills\"
 ```
 
 **Verify directory structure:** `SKILL.md` must live at `...\skills\nigaronin\SKILL.md` (avoid double nesting like `nigaronin\nigaronin\SKILL.md`). Restart or open a new session in your AI app so the newly installed skill is loaded.
@@ -101,7 +101,7 @@ Copy-Item -Recurse .\nigaronin\skills\nigaronin "$env:USERPROFILE\.codex\skills\
 ## Repository Structure
 
 ```text
-nigaronin/
+exam-notes-skill/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
