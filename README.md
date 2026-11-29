@@ -37,27 +37,27 @@
 
 ### Option A: One-Command Universal Install (Recommended)
 
-After publishing to GitHub, run in your terminal (`Command Prompt`, `Git Bash`, macOS/Linux Terminal; on Windows PowerShell use `npx.cmd`):
+Run in your terminal (`Command Prompt`, `Git Bash`, macOS/Linux Terminal; on Windows PowerShell use `npx.cmd`):
 
 ```bash
 # Install globally across ALL detected agents (Claude Code, Codex, Antigravity, Cursor, etc.)
-npx skills add <YOUR_GITHUB_USERNAME>/nigaronin -g -a "*" -y
+npx skills add pranitgshende/nigaronin -g -a "*" -y
 ```
 
 Or install only for specific apps:
 
 ```bash
-npx skills add <YOUR_GITHUB_USERNAME>/nigaronin -g -a claude-code -a codex -a antigravity -y
+npx skills add pranitgshende/nigaronin -g -a claude-code -a codex -a antigravity -y
 ```
 
-> **Windows PowerShell note:** If PowerShell blocks `npx.ps1` due to script execution policy, run `npx.cmd skills add <YOUR_GITHUB_USERNAME>/nigaronin -g -a "*" -y` instead.
+> **Windows PowerShell note:** If PowerShell blocks `npx.ps1` due to script execution policy, run `npx.cmd skills add pranitgshende/nigaronin -g -a "*" -y` instead.
 
 ### Option B: Manual Git Clone / Copy (Per App)
 
 Clone this repository, then copy (or symlink) the **`skills/nigaronin`** folder (not the whole repo root) into the target app's skills directory so `SKILL.md` sits directly inside `<skills-dir>/nigaronin/SKILL.md`:
 
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/nigaronin.git
+git clone https://github.com/pranitgshende/nigaronin.git
 ```
 
 | App | Global Skills Path (macOS / Linux) | Global Skills Path (Windows) |
