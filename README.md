@@ -1,100 +1,93 @@
 # nigaronin — Dual-PDF Exam Analysis & Notes Skill
 
-`nigaronin` is an open-standard [Agent Skill](https://agentskills.io) that audits Previous Year Question Papers (PYQs) against an official target syllabus and generates **two synchronized, verified PDF study guides** — built to work seamlessly across **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, **Gemini CLI**, and **OpenCode**.
+`nigaronin` is a cross-platform [Agent Skill](https://agentskills.io) that audits Previous Year Question Papers (PYQs) against an official target syllabus and builds **two synchronized, verified PDFs** across **Claude Code**, **OpenAI Codex**, **Google Antigravity**, **Cursor**, **Gemini CLI**, and **OpenCode**.
 
 ---
 
-## Two PDF Outputs From One Source
+## Interactive Prompt Flow (Input Gate)
 
-| Deliverable | File Pattern | What It Includes | Best Used For |
-|---|---|---|---|
-| **Version 1: Master Guide** | `<SUBJECT>_V1_Master_Revision_Guide.pdf` | Cover page, **Dynamic Two-Pass Index** (exact page numbers), **Syllabus Mapping & Removed Topics Audit**, PYQ Priority Matrix (`[VERY HIGH]` / `[HIGH]` / `[MODERATE]` / `[LOW]`), detailed answers with **step-by-step solved numericals**, diagrams, and a **Quick Revision Cheat Sheet** at the end. | Planning study order, checking weightage/trends, understanding solved numericals, last-minute formula revision. |
-| **Version 2: Exam-Ready Booklet** | `<SUBJECT>_V2_Exam_Ready_Notes.pdf` | **ONLY**: Unit Name, Question, crisp **Black-and-White Vector Diagram (`11–12 pt` labels)**, and **easy-to-write strict-marks answer** (`11 pt` body). No cover, no index, no priority clutter, no long numerical traces (keeps **Formula + 2-line Solving Tip**), compact `20–25 page` printable target. | Memorizing, rapid revision, and printing neat exam-ready 6/7/8-mark answers. |
-
----
-
-## Key Features & Safety Gates
-
-- **Mandatory Input Gate**: Always checks your folder first and **asks you for your Official Syllabus, PYQs (old + new patterns), and strict mark scheme** before generating anything.
-- **Zero-Hallucination Audit (`pyq_scanner.py`)**: Scans PDFs for extracted text density and automatically flags scanned image-only PDFs or JPGs for visual inspection — never invents unseen PYQ frequencies.
-- **Removed-Topic Isolation**: Extracts deprecated/removed topics into a `FORBIDDEN` blocklist so legacy syllabus content never leaks into predicted questions or Version 2 notes.
-- **Universal Unicode PDF Engine (`pdf_base.py`)**: Supports TrueType fonts across **Windows** (`Arial` / `Segoe UI`), **macOS** (`Arial`), and **Linux** (`DejaVuSans` / `LiberationSans`), dynamic two-pass `TableOfContents`, automatic XML escaping, and automated `11–12 pt` diagram font assertions.
-- **Pre-Delivery QA Gate (`verify_pdf_gate.py`)**: Validates page budget limits, question ID completeness, zero leaked XML entities or glyph boxes, zero removed-topic leakage, and V2 anti-clutter compliance.
-
----
-
-## Prerequisites
-
-1. **Python 3.9+** with `reportlab` and `pypdf`:
-   ```bash
-   pip install reportlab pypdf
-   ```
-2. *(Optional, for one-command installation)* **Node.js 18+** (`npx`).
+Every time `nigaronin` starts, it scans your workspace and **asks you first** for:
+1. **Official Syllabus & PYQs**: Target syllabus PDF/text (primary authority) + old/new PYQs.
+2. **Strict Marks Rubric**: Target marks per question (`6M`, `7M`, `8M`, etc.).
+3. **Numericals Preference**: Include **step-by-step solved numericals** in both V1 & V2, or keep full step-by-step numericals in V1 only and **Formula + Solving Tip** in V2.
+4. **Version 2 Format Choice**:
+   - **Format A — A4 Portrait Exam-Ready Booklet**: Unit Name, Questions, B&W Diagrams (`11–12 pt`), and easy-to-write `11 pt` strict-marks answers (zero cover/index/priority clutter).
+   - **Format B — A3 Landscape 5-Column Revision Sheet**: Ultra-dense 5 side-by-side question cards per A3 sheet (`Def`, numbered core rules/tables, formula/solved box, compact vector diagram, practical applications, advantages, disadvantages).
+5. **Version 2 Page Limit**: Choose your max page budget for V2 (e.g., `20–25 pages` for Format A, `10 pages` for Format B, or `No Limit`). **Version 1 is NEVER compressed by V2's page limit.**
+6. **Theme Selection (5 Contrast-Safe Presets)**:
+   - `classic-bw` — Pure Academic Black & White (toner-free laser print default)
+   - `academic-navy` — Deep Navy & Slate (`#1A365D` / `#2B6CB0`)
+   - `solarized-paper` — Solarized Light Paper (warm `#FDF6E3` cream highlights, zero glare)
+   - `nord-frost` — Nord Frost Minimal (`#2E3440` / `#5E81AC` Arctic calm)
+   - `emerald-scholar` — Emerald Scholar (`#0B5334` forest green / `#EAF7F0` soft mint)
 
 ---
 
-## Setup & Installation (All Apps)
+## Two PDF Deliverables
 
-### Option A: One-Command Universal Install (Recommended)
-
-Run in your terminal (`Command Prompt`, `Git Bash`, macOS/Linux Terminal; on Windows PowerShell use `npx.cmd`):
-
-```bash
-# Install globally across ALL detected agents (Claude Code, Codex, Antigravity, Cursor, etc.)
-npx skills add pranitgshende/exam-notes-skill -g -a "*" -y
-```
-
-Or install only for specific apps:
-
-```bash
-npx skills add pranitgshende/exam-notes-skill -g -a claude-code -a codex -a antigravity -y
-```
-
-> **Windows PowerShell note:** If PowerShell blocks `npx.ps1` due to script execution policy, run `npx.cmd skills add pranitgshende/exam-notes-skill -g -a "*" -y` instead.
-
-### Option B: Manual Git Clone / Copy (Per App)
-
-Clone this repository, then copy (or symlink) the **`skills/nigaronin`** folder (not the whole repo root) into the target app's skills directory so `SKILL.md` sits directly inside `<skills-dir>/nigaronin/SKILL.md`:
-
-```bash
-git clone https://github.com/pranitgshende/exam-notes-skill.git
-```
-
-| App | Global Skills Path (macOS / Linux) | Global Skills Path (Windows) |
+| Deliverable | Layout & Compression | Contents |
 |---|---|---|
-| **Antigravity / Codex / Universal** | `~/.agents/skills/nigaronin/` | `%USERPROFILE%\.agents\skills\nigaronin\` |
-| **Claude Code** | `~/.claude/skills/nigaronin/` | `%USERPROFILE%\.claude\skills\nigaronin\` |
-| **Codex CLI** | `~/.codex/skills/nigaronin/` | `%USERPROFILE%\.codex\skills\nigaronin\` |
-| **Cursor** | `~/.cursor/skills/nigaronin/` | `%USERPROFILE%\.cursor\skills\nigaronin\` |
+| **Version 1 (`<SUBJECT>_V1_Master_Revision_Guide.pdf`)** | **Uncompressed** A4 Portrait, **Strict Marks Format** | Cover page, **Dynamic Two-Pass Index** (auto exact page numbers), Syllabus Mapping & Removed Topics Audit, PYQ Priority Matrix, Complete Strict-Marks Answers + **Step-by-Step Solved Numericals**, Diagrams, Quick Revision Cheat Sheet. |
+| **Version 2 (`<SUBJECT>_V2_Exam_Ready_Notes.pdf`)** | **User's Choice**: Format A (`A4`) **or** Format B (`A3 Landscape 5-Column`) + custom Page Limit | Pure focused study/exam booklet respecting your chosen page limit, theme, and numericals mode (Step-by-Step Numericals or Formula + Tip). |
 
-**Quick copy example (PowerShell):**
-```powershell
-# Antigravity / Universal
-Copy-Item -Recurse .\exam-notes-skill\skills\nigaronin "$env:USERPROFILE\.agents\skills\"
-# Claude Code
-Copy-Item -Recurse .\exam-notes-skill\skills\nigaronin "$env:USERPROFILE\.claude\skills\"
-# Codex
-Copy-Item -Recurse .\exam-notes-skill\skills\nigaronin "$env:USERPROFILE\.codex\skills\"
+---
+
+## Setup & Installation (Select Apps + Auto-Install Prerequisites)
+
+### Option 1: Interactive Installer (Installs Prerequisites + Lets You Pick Apps) — Recommended
+
+Clone once and run `setup.py`. It **automatically checks & installs `reportlab` and `pypdf`** and lets you interactively choose which apps to install `nigaronin` into:
+
+```bash
+git clone https://github.com/Pranitgshende/exam-notes-skill.git
+cd exam-notes-skill
+python setup.py
 ```
 
-**Verify directory structure:** `SKILL.md` must live at `...\skills\nigaronin\SKILL.md` (avoid double nesting like `nigaronin\nigaronin\SKILL.md`). Restart or open a new session in your AI app so the newly installed skill is loaded.
+Non-interactive flags also supported:
+```bash
+# Install prerequisites + install ONLY for Claude Code & Codex CLI:
+python setup.py --apps claude,codex
+
+# Install prerequisites + install for ALL detected apps:
+python setup.py --all
+```
+
+Supported `--apps` keys: `antigravity` (`.agents`), `claude` (`.claude`), `codex` (`.codex`), `cursor` (`.cursor`), `gemini` (`.gemini`), `opencode` (`.config/opencode`).
+
+---
+
+### Option 2: One-Command `npx skills` (Select Apps via CLI)
+
+`npx skills add` supports selecting exact apps interactively or with `-a`:
+
+```bash
+# Interactive app picker (prompts you to select Claude Code, Codex, Antigravity, Cursor, etc.):
+npx skills add Pranitgshende/exam-notes-skill -g
+
+# Or select specific apps directly:
+npx skills add Pranitgshende/exam-notes-skill -g -a claude-code -a codex -a antigravity -y
+
+# Or install for ALL supported apps:
+npx skills add Pranitgshende/exam-notes-skill -g -a "*" -y
+```
+
+> **Windows PowerShell tip:** If PowerShell blocks `npx.ps1`, use `npx.cmd skills add ...` instead.
+> **Prerequisites note for Option 2:** Because `npx skills` only installs markdown/script skill files without running package managers automatically, install the two Python libraries once with:
+> ```bash
+> pip install reportlab pypdf
+> ```
+> *(Or run `python <installed-skill-path>/scripts/install_deps.py` — the skill also checks and offers to install them on first run.)*
 
 ---
 
 ## How to Use
 
-1. Create or open a folder containing your subject's **Official Syllabus PDF** and **PYQ PDFs/images**.
-2. Start a **new chat** in Antigravity, Claude Code, Codex, or Cursor and run one of these prompts:
-
-- **Natural prompt (all apps):**
-  > `"Use the nigaronin skill on this syllabus and PYQs to generate both PDF versions."`
-- **Slash invocation (Claude Code / supported CLIs):**
-  > `"/nigaronin create exam analysis and study notes for Computer Networks"`
-- **Without attaching files upfront:**
-  > `"Use nigaronin to prepare my SPPU exam PDFs"` *(the skill's Input Gate will ask you to upload or point to your syllabus, PYQs, and marks format).*
-
-3. Answer the quick Input Gate prompts (e.g., `7 Marks`, `Generate both V1 & V2`, `V2 max 25 pages`).
-4. Retrieve your two verified PDFs directly in your project folder (intermediate scripts remain isolated in `scratch/`).
+1. Open your project folder containing your **Syllabus PDF** and **PYQ PDFs/images**.
+2. Start a **new chat** in your selected app (Claude Code, Codex, Antigravity, Cursor, etc.) and ask:
+   - `"Use the nigaronin skill on this syllabus and PYQs"` *(or `/nigaronin` in supported CLIs)*
+3. Answer the Step 0 prompts (Syllabus/PYQs, Marks rubric, Step-by-step Numericals Yes/No, V2 Format A vs Format B A3 5-Col, V2 Page Limit, and Theme `1–5`).
+4. Get both verified PDFs directly in your workspace (temporary scripts remain isolated in `scratch/`).
 
 ---
 
@@ -105,17 +98,20 @@ exam-notes-skill/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+├── setup.py                              # Interactive app-picker + pip prerequisite installer
 └── skills/
     └── nigaronin/
-        ├── SKILL.md
+        ├── SKILL.md                      # Skill entry point & 6-question Input Gate
         ├── references/
-        │   ├── diagram-standards.md
-        │   ├── version1-master-spec.md
-        │   └── version2-compact-spec.md
+        │   ├── themes.md                 # 5 contrast-safe theme palettes
+        │   ├── version1-master-spec.md   # Uncompressed strict-marks Master Guide spec
+        │   ├── version2-compact-spec.md  # Format A (A4) & Format B (A3 5-Column) specs
+        │   └── diagram-standards.md      # Vector drawing sizing rules for A4 & A3
         └── scripts/
-            ├── pdf_base.py
-            ├── pyq_scanner.py
-            └── verify_pdf_gate.py
+            ├── install_deps.py           # Cross-platform reportlab + pypdf checker/installer
+            ├── pyq_scanner.py            # PYQ/syllabus text + scanned-OCR scanner
+            ├── pdf_base.py               # Multi-theme ReportLab A4 & A3 5-Col engine
+            └── verify_pdf_gate.py        # Automated QA & page-limit gate
 ```
 
 ---
